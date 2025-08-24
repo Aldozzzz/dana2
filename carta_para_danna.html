@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Carta para Danna</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(-45deg, #ffc0cb, #ffe4e1, #ffb6c1, #fff0f5);
+      background-size: 400% 400%;
+      animation: fondoAnimado 20s ease infinite;
+      overflow-x: hidden;
+    }
+
+    @keyframes fondoAnimado {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .container {
+      max-width: 90%;
+      margin: 60px auto;
+      padding: 25px;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 0 25px rgba(255,105,180,0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    h1 {
+      text-align: center;
+      color: #e91e63;
+      margin-bottom: 25px;
+      font-size: 28px;
+    }
+
+    .parrafo {
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+      margin-bottom: 20px;
+      font-size: 17px;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    .parrafo.visible {
+      opacity: 1;
+    }
+
+    .boton, .musica-btn {
+      display: block;
+      margin: 25px auto 0;
+      padding: 12px 24px;
+      background-color: #e91e63;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .boton:hover, .musica-btn:hover {
+      background-color: #d81b60;
+    }
+
+    audio {
+      display: none;
+    }
+
+    .decoracion {
+      position: fixed;
+      width: 25px;
+      height: 25px;
+      background-size: contain;
+      background-repeat: no-repeat;
+      animation: flotar 10s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .heart {
+      background-image: url('https://img.icons8.com/emoji/48/000000/red-heart.png');
+    }
+
+    .bow {
+      background-image: url('https://img.icons8.com/emoji/48/000000/ribbon.png');
+    }
+
+    @keyframes flotar {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-10vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 24px;
+      }
+      .boton, .musica-btn {
+        font-size: 15px;
+        padding: 10px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Botón para activar música -->
+<button class="musica-btn" onclick="playMusic()">🎵 Reproducir música</button>
+
+<audio id="musica" loop>
+  <source src="sparks.mp3" type="audio/mpeg">
+  Tu navegador no soporta audio HTML5.
+</audio>
+
+<div class="container">
+  <h1>Para Danna 💖</h1>
+
+  <div id="parrafos">
+    <p class="parrafo">Hola Danna... Quería tomarme un momento para escribirte algo especial. No es una carta cualquiera, es un pedacito de todo lo que siento.</p>
+    <p class="parrafo">A veces las palabras no bastan para decir cuánto alguien significa para ti, pero aún así quiero intentarlo, porque tú mereces cada palabra bonita que pueda existir.</p>
+    <p class="parrafo">Tu sonrisa, tu forma de hablar, cómo iluminas todo cuando llegas... son cosas que no pasan desapercibidas. Eres como un rayito de sol en un día gris.</p>
+    <p class="parrafo">Quiero agradecerte por cada momento, por cada mensaje, por tu energía tan linda. Gracias por ser tú, simplemente tú. No necesitas cambiar nada.</p>
+    <p class="parrafo">Si alguna vez dudas de lo especial que eres, recuerda esta carta. Porque fue escrita con el corazón, con cariño genuino, y con mucha admiración por la persona increíble que eres.</p>
+    <p class="parrafo">Y por último... solo quería decir: me encanta que existas. Gracias por estar aquí, Danna 💫</p>
+  </div>
+
+  <button class="boton" onclick="mostrarSiguiente()">Leer más</button>
+</div>
+
+<script>
+  const parrafos = document.querySelectorAll('.parrafo');
+  let indice = 0;
+
+  function mostrarSiguiente() {
+    if (indice < parrafos.length) {
+      parrafos[indice].classList.add('visible');
+      indice++;
+    } else {
+      document.querySelector('.boton').style.display = 'none';
+    }
+  }
+
+  function playMusic() {
+    const audio = document.getElementById('musica');
+    audio.play();
+  }
+
+  mostrarSiguiente();
+
+  const decoraciones = ['heart', 'bow'];
+  for (let i = 0; i < 25; i++) {
+    const deco = document.createElement('div');
+    deco.classList.add('decoracion');
+    const tipo = decoraciones[Math.floor(Math.random() * decoraciones.length)];
+    deco.classList.add(tipo);
+    deco.style.left = Math.random() * 100 + 'vw';
+    deco.style.animationDuration = 5 + Math.random() * 10 + 's';
+    document.body.appendChild(deco);
+  }
+</script>
+
+</body>
+</html>
